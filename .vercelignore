@@ -1,0 +1,5 @@
+.env*
+.vercel
+deploy.cjs
+local.cjs
+README.md
