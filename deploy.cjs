@@ -24,7 +24,7 @@ async function main(){
  const ok=await confirm.question('Update production settings and deploy to '+(project.projectName||project.projectId)+'? [y/N] ')
  confirm.close()
  if(!/^y(es)?$/i.test(ok.trim()))return
- for(const name of ['JARVIS_PASSWORD','GROQ_API_KEY','GROQ_MODEL','FISH_AUDIO_API_KEY','FISH_VOICE_ID','GOOGLE_CLIENT_ID']){
+ for(const name of ['JARVIS_PASSWORD','GROQ_API_KEY','GROQ_MODEL','FISH_AUDIO_API_KEY','FISH_VOICE_ID','GOOGLE_CLIENT_ID','GOOGLE_CLIENT_ID_2']){
  if(env[name])vc(['env','add',name,'production','--force','--yes'],env[name])
  }
  vc(['deploy','--prod','--yes'])

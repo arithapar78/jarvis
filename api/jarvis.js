@@ -7,7 +7,7 @@ module.exports=async(req,res,local=false)=>{
  if(!env.JARVIS_PASSWORD&&local!==true)return error('Set JARVIS_PASSWORD on the server.',503)
  if(env.JARVIS_PASSWORD&&req.headers.authorization!=='Bearer '+encodeURIComponent(env.JARVIS_PASSWORD))return error('Enter your JARVIS password.',401)
  const {action,text,messages,now}=req.body||{}
- if(action==='status')return send({chat:!!env.GROQ_API_KEY,voice:!!env.FISH_AUDIO_API_KEY,client:env.GOOGLE_CLIENT_ID})
+ if(action==='status')return send({chat:!!env.GROQ_API_KEY,voice:!!env.FISH_AUDIO_API_KEY,client:env.GOOGLE_CLIENT_ID_2?.trim() || env.GOOGLE_CLIENT_ID})
  const audio=action==='voice'
  const key=audio?env.FISH_AUDIO_API_KEY:env.GROQ_API_KEY
  if(!key)return error('Add your API key in .env and restart.')

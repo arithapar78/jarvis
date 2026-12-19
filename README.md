@@ -17,3 +17,5 @@ For Agenda, enable Google Calendar API at https://console.cloud.google.com/ and 
 ## Optional Vercel hosting
 
 Import the Jarvis folder as a private Git repository, excluding .env. Choose Other, no build command, output directory public. Keep api at the project root. Set the same variables in Project Settings → Environment Variables, including a long unique JARVIS_PASSWORD. Redeploy and click Unlock in the dashboard. Add your exact HTTPS site origin to the Google web client. Use deployment protection for private access and configure provider spending limits. The password protects API usage only. The static dashboard is public unless deployment protection is enabled. This personal app has no rate limiter.
+
+If both Google OAuth client variables exist, JARVIS prefers GOOGLE_CLIENT_ID_2. Set variables on the Vercel project that serves JARVIS and redeploy.
